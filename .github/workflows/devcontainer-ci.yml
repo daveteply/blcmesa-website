@@ -1,0 +1,91 @@
+name: Dev Container & Docker Validation
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.devcontainer/**'
+      - 'docker/**'
+      - 'docker-compose.yml'
+      - 'scripts/init-site.sh'
+      - '.github/workflows/devcontainer-ci.yml'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.devcontainer/**'
+      - 'docker/**'
+      - 'docker-compose.yml'
+      - 'scripts/init-site.sh'
+      - '.github/workflows/devcontainer-ci.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: devcontainer-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  devcontainer-smoke-test:
+    name: Build Dev Container & Smoke Test Stack
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Validate Docker Compose configuration
+        run: |
+          docker compose config -q
+          echo "✅ docker-compose.yml configuration is valid."
+
+      - name: Install Dev Containers CLI
+        run: npm install -g @devcontainers/cli
+
+      - name: Build and start Dev Container stack
+        run: |
+          devcontainer up --workspace-folder . --frozen-lockfile
+
+      - name: Wait for WordPress core and run site initialization
+        run: |
+          # shellcheck disable=SC2016
+          devcontainer exec --workspace-folder . bash -c '
+            set -euo pipefail
+            echo "Waiting for WordPress core files in /var/www/html..."
+            for _ in $(seq 1 60); do
+              if [ -f /var/www/html/wp-load.php ]; then
+                break
+              fi
+              sleep 2
+            done
+            test -f /var/www/html/wp-load.php
+            wp --info
+            bash scripts/init-site.sh
+            wp --path=/var/www/html core is-installed
+            ACTIVE_THEME="$(wp --path=/var/www/html theme list --status=active --field=name)"
+            echo "Active theme: ${ACTIVE_THEME}"
+            test "${ACTIVE_THEME}" = "${WP_ACTIVE_THEME}"
+            echo "✅ WordPress initialized with ${ACTIVE_THEME} active."
+          '
+
+      - name: Verify WordPress HTTP response
+        run: |
+          set -euo pipefail
+          HTTP_STATUS="$(curl -sS -o /tmp/wp-home.html -w '%{http_code}' --retry 10 --retry-delay 2 --retry-connrefused http://localhost:8080/)"
+          echo "WordPress HTTP status: ${HTTP_STATUS}"
+          test "${HTTP_STATUS}" -eq 200
+          grep -qi '<title>' /tmp/wp-home.html
+          echo "✅ WordPress responded with HTTP 200."
+
+      - name: Dump container status and logs on failure
+        if: failure()
+        run: |
+          docker ps -a || true
+          while IFS= read -r cid; do
+            [ -n "${cid}" ] || continue
+            echo "=== Logs for $(docker inspect --format '{{.Name}}' "${cid}") ==="
+            docker logs --tail=80 "${cid}" || true
+          done < <(docker ps -aq)

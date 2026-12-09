@@ -83,3 +83,17 @@ jobs:
           python3 -m py_compile scripts/sync-media.py
           pip install ruff
           ruff check --select E,F --ignore E501 scripts/sync-media.py
+
+  workflows-lint:
+    name: Lint GitHub Actions Workflows
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Install and run actionlint
+        run: |
+          set -euo pipefail
+          curl -fsSL https://raw.githubusercontent.com/rhysd/actionlint/main/scripts/download-actionlint.bash -o /tmp/download-actionlint.bash
+          bash /tmp/download-actionlint.bash latest /tmp
+          /tmp/actionlint -color
