@@ -51,6 +51,7 @@ jobs:
 
       - name: Wait for WordPress core and run site initialization
         run: |
+          # shellcheck disable=SC2016
           devcontainer exec --workspace-folder . bash -c '
             set -euo pipefail
             echo "Waiting for WordPress core files in /var/www/html..."
