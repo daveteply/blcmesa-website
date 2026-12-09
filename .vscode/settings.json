@@ -21,8 +21,10 @@
     "noninteractive",
     "nopriv",
     "PHPMYADMIN",
+    "pipefail",
     "pycache",
     "relpath",
+    "shellcheck",
     "unslash",
     "usermod",
     "wpcli"
