@@ -1,5 +1,5 @@
 /* -------------------------------------------------------------
- * 1b. Hero Section (Star of Bethlehem, Centered & Dark Blended)
+ * 1b. Hero Section (BLC Mesa Campus, Centered & Dark Blended)
  * ----------------------------------------------------------- */
 .blc-hero-section {
   position: relative;
@@ -13,9 +13,9 @@
       rgba(12, 16, 23, 0.95) 85%,
       #0C1017 100%
     ),
-    url('../images/blc-mesa-hero-dec-2026.jpg') !important;
+    url('../images/blc-mesa-campus-hero-dec-2026.jpg') !important;
   background-size: cover !important;
-  background-position: center 35% !important;
+  background-position: center 55% !important;
   background-repeat: no-repeat !important;
   min-height: 88vh;
   display: flex;
@@ -122,7 +122,7 @@
 @media (max-width: 768px) {
   .blc-hero-section {
     background-size: cover !important;
-    background-position: 58% center !important;
+    background-position: 42% center !important;
     min-height: 92vh !important;
     padding-top: 2.5rem !important;
     padding-bottom: 3.5rem !important;
