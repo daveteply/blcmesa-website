@@ -22,7 +22,7 @@
 
 .blc-prayer-card:hover {
   transform: translateY(-2px);
-  border-color: var(--blc-gold-primary);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
 }
 
@@ -89,7 +89,7 @@ html[data-theme="dark"] .blc-prayer-card {
 }
 
 html[data-theme="dark"] .blc-prayer-card:hover {
-  border-color: var(--blc-gold-primary);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 html[data-theme="dark"] .blc-prayer-card-header {
