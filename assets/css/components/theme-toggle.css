@@ -19,9 +19,12 @@
   --blc-text-primary-dark: #E8B85A;
   --blc-text-muted-light: #8E9AAB;
   --blc-text-muted-dark: #94A3B8;
+  --blc-card-hover-border-light: #1B365D;
+  --blc-card-hover-border-dark: #D49B28;
 
   /* Fallback tokens for browsers without light-dark() */
   --blc-cream: var(--blc-surface-cream-light);
+  --blc-card-hover-border: var(--blc-card-hover-border-light);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -34,6 +37,7 @@
     --wp--preset--color--primary: var(--blc-text-primary-dark);
     --wp--preset--color--muted: var(--blc-text-muted-dark);
     --blc-cream: var(--blc-surface-cream-dark);
+    --blc-card-hover-border: var(--blc-card-hover-border-dark);
   }
 }
 
@@ -58,6 +62,7 @@
     --wp--preset--color--primary: light-dark(var(--blc-text-primary-light), var(--blc-text-primary-dark));
     --wp--preset--color--muted: light-dark(var(--blc-text-muted-light), var(--blc-text-muted-dark));
     --blc-cream: light-dark(var(--blc-surface-cream-light), var(--blc-surface-cream-dark));
+    --blc-card-hover-border: light-dark(var(--blc-card-hover-border-light), var(--blc-card-hover-border-dark));
   }
 }
 
@@ -74,6 +79,7 @@ html[data-theme="dark"] {
 
   /* Theme-specific custom variables */
   --blc-cream: #0C1017;
+  --blc-card-hover-border: var(--blc-card-hover-border-dark);
 }
 
 /* Accessible visually hidden text for toggle action labels */
@@ -210,6 +216,10 @@ html[data-theme="dark"] .blc-photo-placeholder-card {
   background: #151E2B;
   border-color: rgba(255, 255, 255, 0.08);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+html[data-theme="dark"] .blc-photo-placeholder-card:hover {
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 html[data-theme="dark"] .blc-photo-placeholder-title {

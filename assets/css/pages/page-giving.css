@@ -110,7 +110,7 @@
 .blc-giving-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 28px rgba(212, 155, 40, 0.15);
-  border-color: rgba(212, 155, 40, 0.4);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 .blc-giving-card .blc-icon-badge {
@@ -253,7 +253,7 @@ html[data-theme="dark"] .blc-giving-card {
 }
 
 html[data-theme="dark"] .blc-giving-card:hover {
-  border-color: var(--blc-gold-primary);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 html[data-theme="dark"] .blc-giving-card .blc-icon-badge {

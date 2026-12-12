@@ -70,7 +70,7 @@
 .blc-ministry-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
-  border-color: rgba(212, 155, 40, 0.4);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 /* Alternating Reverse Card on Desktop */
@@ -327,7 +327,7 @@ html[data-theme="dark"] .blc-ministry-card {
 }
 
 html[data-theme="dark"] .blc-ministry-card:hover {
-  border-color: var(--blc-gold-primary);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 html[data-theme="dark"] .blc-ministry-media {

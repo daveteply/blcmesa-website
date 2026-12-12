@@ -234,7 +234,7 @@ details.wp-block-details.blc-details-item ul.blc-council-list li {
 }
 
 .blc-timeline-item:hover {
-  border-color: var(--blc-gold-primary);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
 }
 
@@ -305,6 +305,10 @@ html[data-theme="dark"] .blc-structure-col p {
 html[data-theme="dark"] .blc-timeline-item {
   background-color: #151E2B !important;
   border-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+html[data-theme="dark"] .blc-timeline-item:hover {
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary)) !important;
 }
 
 html[data-theme="dark"] .blc-timeline-item::before {
