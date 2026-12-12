@@ -122,6 +122,7 @@ function blcmesa_scripts() {
         'blcmesa-buttons'     => '/assets/css/components/buttons.css',
         'blcmesa-cards'       => '/assets/css/components/cards.css',
         'blcmesa-footer'      => '/assets/css/components/footer.css',
+        'blcmesa-back-to-top' => '/assets/css/components/back-to-top.css',
         'blcmesa-theme-toggle'=> '/assets/css/components/theme-toggle.css',
         'blcmesa-page-about'  => '/assets/css/pages/page-about.css',
         'blcmesa-page-ministries' => '/assets/css/pages/page-ministries.css',
@@ -197,6 +198,15 @@ function blcmesa_scripts() {
         $deferred_args
     );
 
+    // Enqueue Back to Top scroll-sentinel button script
+    wp_enqueue_script(
+        'blcmesa-back-to-top',
+        $theme_uri . '/assets/js/back-to-top.js',
+        array(),
+        $theme_version,
+        $deferred_args
+    );
+
     // Enqueue contact form routing on contact page
     if ( is_page( 'contact' ) ) {
         wp_enqueue_script(
@@ -243,4 +253,26 @@ function blcmesa_register_pattern_categories() {
     );
 }
 add_action( 'init', 'blcmesa_register_pattern_categories' );
+
+/**
+ * Render an invisible top scroll sentinel for the Back to Top IntersectionObserver.
+ */
+function blcmesa_render_scroll_sentinel() {
+    echo '<div class="blc-scroll-sentinel" aria-hidden="true"></div>' . "\n";
+}
+add_action( 'wp_body_open', 'blcmesa_render_scroll_sentinel', 1 );
+
+/**
+ * Render the floating Back to Top button site-wide in the footer.
+ */
+function blcmesa_render_back_to_top() {
+    ?>
+    <button type="button" class="blc-back-to-top" aria-label="<?php esc_attr_e( 'Back to top', 'blcmesa' ); ?>" aria-hidden="true" tabindex="-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="20" height="20">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </button>
+    <?php
+}
+add_action( 'wp_footer', 'blcmesa_render_back_to_top' );
 

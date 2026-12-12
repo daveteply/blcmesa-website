@@ -62,7 +62,8 @@
     if (shouldScroll) {
       const formCard = document.getElementById('contact-form') || document.querySelector('.blc-contact-form-card');
       if (formCard) {
-        formCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        formCard.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
         setTimeout(() => {
           const nameInput = document.getElementById('contact-name') || recipientSelect;
           if (nameInput) {
