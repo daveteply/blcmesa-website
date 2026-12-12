@@ -9,12 +9,42 @@
   --blc-midnight-slate: #151D28;
   --blc-cream: #FAF8F5;
   --blc-white: #FFFFFF;
+  --blc-scroll-offset: 120px;
   --in-oklab: ;
 }
 
 @supports (background: linear-gradient(in oklab, white, black)) {
   :root {
     --in-oklab: in oklab;
+  }
+}
+
+/* Global smooth anchor scrolling (opt-in when reduced motion is not requested)
+ * and unified sticky-header offset for all anchored sections across the site. */
+html {
+  scroll-padding-top: var(--blc-scroll-offset);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (max-width: 781px) {
+  :root {
+    --blc-scroll-offset: 108px;
+  }
+}
+
+/* Account for WordPress admin bar when logged-in editors test anchors */
+html:has(#wpadminbar) {
+  scroll-padding-top: calc(var(--blc-scroll-offset) + 32px);
+}
+
+@media (max-width: 782px) {
+  html:has(#wpadminbar) {
+    scroll-padding-top: calc(var(--blc-scroll-offset) + 46px);
   }
 }
 
