@@ -21,7 +21,6 @@ html[data-theme="dark"] .blc-page-lead {
 
 .blc-section-block {
   margin-bottom: var(--wp--preset--spacing--60) !important;
-  scroll-margin-top: 110px;
 }
 
 .blc-section-title {
