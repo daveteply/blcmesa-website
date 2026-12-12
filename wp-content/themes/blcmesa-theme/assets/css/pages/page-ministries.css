@@ -126,6 +126,18 @@
   transform: scale(1.16);
 }
 
+.blc-ministry-media.blc-media-graphic {
+  background-color: #FFFFFF;
+  padding: 0.5rem;
+}
+
+.blc-ministry-media.blc-media-graphic img {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  object-fit: contain;
+}
+
 .blc-ministry-media.blc-media-icon {
   background: linear-gradient(135deg, rgba(212, 155, 40, 0.08) 0%, rgba(21, 29, 40, 0.05) 100%);
   padding: 3rem 2rem;
@@ -270,6 +282,10 @@
   .blc-ministry-media.blc-media-logo {
     padding: 2rem 1rem;
   }
+
+  .blc-ministry-media.blc-media-graphic {
+    padding: 0.5rem;
+  }
   
   .blc-ministry-content {
     padding: 1.75rem 1.5rem;
@@ -318,8 +334,9 @@ html[data-theme="dark"] .blc-ministry-media {
   background-color: #0C1017;
 }
 
-html[data-theme="dark"] .blc-ministry-media.blc-media-logo {
-  background-color: #FFFFFF; /* keep crisp white background for transparent logos */
+html[data-theme="dark"] .blc-ministry-media.blc-media-logo,
+html[data-theme="dark"] .blc-ministry-media.blc-media-graphic {
+  background-color: #FFFFFF; /* keep crisp white background for transparent logos & graphics */
 }
 
 html[data-theme="dark"] .blc-ministry-media.blc-media-icon {

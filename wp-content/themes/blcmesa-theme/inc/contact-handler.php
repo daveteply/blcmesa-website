@@ -59,6 +59,10 @@ function blcmesa_get_contact_recipient_map() {
             'title' => 'Music Ministry',
             'email' => 'music@blcmesa.org',
         ),
+        'worship'  => array(
+            'title' => 'Worship Volunteer Opportunities',
+            'email' => 'info@blcmesa.org',
+        ),
         'care'     => array(
             'title' => 'Fellowship & Care / Stephen Ministry',
             'email' => 'care@blcmesa.org',
