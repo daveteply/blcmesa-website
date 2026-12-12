@@ -12,7 +12,7 @@
 }
 
 .blc-sermon-featured-card:hover {
-  border-color: rgba(212, 155, 40, 0.4) !important;
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary)) !important;
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.09);
 }
 
@@ -136,7 +136,7 @@
 .blc-worship-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-  border-color: rgba(212, 155, 40, 0.4);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 .blc-worship-card-header {
@@ -446,7 +446,7 @@ html[data-theme="dark"] .blc-sermon-featured-card {
 }
 
 html[data-theme="dark"] .blc-sermon-featured-card:hover {
-  border-color: var(--blc-gold-primary) !important;
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary)) !important;
 }
 
 html[data-theme="dark"] .blc-vimeo-showcase-wrap {
@@ -485,7 +485,7 @@ html[data-theme="dark"] .blc-worship-card {
 }
 
 html[data-theme="dark"] .blc-worship-card:hover {
-  border-color: var(--blc-gold-primary);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 html[data-theme="dark"] .blc-worship-card-title {

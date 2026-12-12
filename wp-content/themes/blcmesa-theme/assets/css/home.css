@@ -1,19 +1,19 @@
 /* -------------------------------------------------------------
- * 1b. Hero Section (Star of Bethlehem, Centered & Dark Blended)
+ * 1b. Hero Section (Star of Bethlehem, Light & Dark Mode Variants)
  * ----------------------------------------------------------- */
 .blc-hero-section {
   position: relative;
   overflow: hidden;
-  background-color: #0C1017 !important;
+  background-color: #DCE6EC !important;
   background-image:
     linear-gradient(180deg,
-      rgba(12, 16, 23, 0.4) 0%,
-      rgba(12, 16, 23, 0.05) 25%,
-      rgba(12, 16, 23, 0.25) 55%,
-      rgba(12, 16, 23, 0.95) 85%,
-      #0C1017 100%
+      rgba(250, 248, 245, 0.22) 0%,
+      rgba(250, 248, 245, 0) 24%,
+      rgba(21, 29, 40, 0) 52%,
+      rgba(21, 29, 40, 0.62) 78%,
+      rgba(21, 29, 40, 0.88) 100%
     ),
-    url('../images/blc-mesa-hero-dec-2026.jpg') !important;
+    url('../images/blc-mesa-hero-light-dec-2026.jpg') !important;
   background-size: cover !important;
   background-position: center 35% !important;
   background-repeat: no-repeat !important;
@@ -39,7 +39,7 @@
   width: 60px;
   height: auto;
   display: block;
-  filter: drop-shadow(0 0 16px rgba(212, 155, 40, 0.8));
+  filter: drop-shadow(0 2px 10px rgba(27, 54, 93, 0.35));
 }
 
 .blc-hero-brand-text {
@@ -54,9 +54,9 @@
   font-size: clamp(1.4rem, 3.5vw, 2.3rem);
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #FFFFFF;
+  color: #1B365D;
   text-transform: uppercase;
-  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.85);
 }
 
 .blc-hero-brand-subtitle {
@@ -64,9 +64,9 @@
   font-size: clamp(0.7rem, 1.8vw, 1.05rem);
   font-weight: 600;
   letter-spacing: 0.25em;
-  color: #F5E6D3;
+  color: #2C4A73;
   text-transform: uppercase;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+  text-shadow: 0 1px 10px rgba(255, 255, 255, 0.85);
 }
 
 .blc-hero-spacer {
@@ -127,6 +127,34 @@
     padding-top: 2.5rem !important;
     padding-bottom: 3.5rem !important;
   }
+}
+
+/* Dark Mode Hero Variant */
+html[data-theme="dark"] .blc-hero-section {
+  background-color: #0C1017 !important;
+  background-image:
+    linear-gradient(180deg,
+      rgba(12, 16, 23, 0.4) 0%,
+      rgba(12, 16, 23, 0.05) 25%,
+      rgba(12, 16, 23, 0.25) 55%,
+      rgba(12, 16, 23, 0.95) 85%,
+      #0C1017 100%
+    ),
+    url('../images/blc-mesa-hero-dec-2026.jpg') !important;
+}
+
+html[data-theme="dark"] .blc-hero-star {
+  filter: drop-shadow(0 0 16px rgba(212, 155, 40, 0.8));
+}
+
+html[data-theme="dark"] .blc-hero-brand-title {
+  color: #FFFFFF;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+}
+
+html[data-theme="dark"] .blc-hero-brand-subtitle {
+  color: #F5E6D3;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 
@@ -358,6 +386,7 @@
 .blc-photo-placeholder-card:hover {
   transform: translateY(-4px);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  border-color: var(--blc-card-hover-border, var(--blc-gold-primary));
 }
 
 .blc-photo-placeholder-img-wrap {
