@@ -15,8 +15,6 @@
     'general': 'office',
     'brian': 'pastor',
     'preschool': 'noahsark',
-    'jill': 'noahsark',
-    'jordan': 'music',
     'choir': 'music',
     'volunteer': 'worship',
     'volunteers': 'worship',
