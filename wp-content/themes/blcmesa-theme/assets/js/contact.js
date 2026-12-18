@@ -18,10 +18,11 @@
     'choir': 'music',
     'volunteer': 'worship',
     'volunteers': 'worship',
-    'stephen': 'care',
-    'faith-nurse': 'nurse',
+    'social': 'socialmedia',
+    'sara': 'socialmedia',
+    'stephen': 'pastor',
+    'care': 'pastor',
     'families': 'youth',
-    'ihelp': 'outreach',
     'garden': 'outreach'
   };
 
@@ -37,7 +38,7 @@
     const candidate = ALIASES[normalized] || normalized;
     const allowed = (typeof blcContactData !== 'undefined' && Array.isArray(blcContactData.validRecipients))
       ? blcContactData.validRecipients
-      : ['office', 'pastor', 'noahsark', 'music', 'worship', 'care', 'nurse', 'youth', 'outreach'];
+      : ['office', 'pastor', 'noahsark', 'music', 'worship', 'socialmedia', 'youth', 'outreach'];
     return allowed.includes(candidate) ? candidate : null;
   }
 
