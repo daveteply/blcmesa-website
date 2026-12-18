@@ -43,40 +43,36 @@ add_action( 'phpmailer_init', 'blcmesa_configure_dev_smtp' );
  */
 function blcmesa_get_contact_recipient_map() {
     return array(
-        'office'   => array(
+        'office'      => array(
             'title' => 'Church Office & General Inquiries',
             'email' => 'office@blcmesa.org',
         ),
-        'pastor'   => array(
+        'pastor'      => array(
             'title' => 'Pastor & Pastoral Care',
             'email' => 'pastor@blcmesa.org',
         ),
-        'noahsark' => array(
+        'noahsark'    => array(
             'title' => "Noah's Ark Preschool",
-            'email' => 'director@noahsarkblc.org',
+            'email' => 'noahsark@blc.phxcoxmail.com',
         ),
-        'music'    => array(
+        'music'       => array(
             'title' => 'Music Ministry',
             'email' => 'music@blcmesa.org',
         ),
-        'worship'  => array(
+        'worship'     => array(
             'title' => 'Worship Volunteer Opportunities',
             'email' => 'info@blcmesa.org',
         ),
-        'care'     => array(
-            'title' => 'Fellowship & Care / Stephen Ministry',
-            'email' => 'care@blcmesa.org',
+        'socialmedia' => array(
+            'title' => 'Social Media',
+            'email' => 'socialmedia@blcmesa.org',
         ),
-        'nurse'    => array(
-            'title' => 'Faith Community Nurse',
-            'email' => 'nurse@blcmesa.org',
-        ),
-        'youth'    => array(
+        'youth'       => array(
             'title' => 'Children & Youth Ministries',
             'email' => 'youth@blcmesa.org',
         ),
-        'outreach' => array(
-            'title' => 'Community Outreach & I-HELP',
+        'outreach'    => array(
+            'title' => 'Community Outreach',
             'email' => 'outreach@blcmesa.org',
         ),
     );
