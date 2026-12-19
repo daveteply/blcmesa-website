@@ -5,9 +5,9 @@
  *
  * Outputs concise, page-specific <meta name="description"> tags, Open Graph
  * and Twitter/X social card metadata, light/dark <meta name="theme-color">,
- * fallback site icons, non-singular canonical links, and Schema.org Church
- * JSON-LD structured data. Automatically defers to dedicated SEO plugins if
- * one is installed.
+ * theme favicon suite and web app manifest, non-singular canonical links, and
+ * Schema.org Church JSON-LD structured data. Automatically defers to dedicated
+ * SEO plugins if one is installed.
  *
  * @package blcmesa
  */
@@ -253,17 +253,54 @@ function blcmesa_get_social_image() {
 }
 
 /**
- * Emits browser UI theme-color meta tags (light & dark) and fallback site icons.
+ * Disables WordPress core's default wp_site_icon output so the theme's custom
+ * favicon set in assets/icons/ is the single authoritative source without duplicates.
+ */
+function blcmesa_disable_core_site_icon() {
+	remove_action( 'wp_head', 'wp_site_icon', 99 );
+	remove_action( 'admin_head', 'wp_site_icon' );
+	remove_action( 'login_head', 'wp_site_icon' );
+}
+add_action( 'init', 'blcmesa_disable_core_site_icon' );
+
+/**
+ * Emits the theme's favicon suite and web app manifest across front-end,
+ * admin, and login screens.
+ */
+function blcmesa_render_favicon_tags() {
+	$icons_uri = get_template_directory_uri() . '/assets/icons';
+	$version   = wp_get_theme()->get( 'Version' );
+	$ver_query = $version ? '?v=' . rawurlencode( (string) $version ) : '';
+	?>
+	<link rel="icon" href="<?php echo esc_url( $icons_uri . '/favicon.ico' . $ver_query ); ?>" sizes="any">
+	<link rel="icon" type="image/png" sizes="32x32" href="<?php echo esc_url( $icons_uri . '/favicon-32x32.png' . $ver_query ); ?>">
+	<link rel="icon" type="image/png" sizes="16x16" href="<?php echo esc_url( $icons_uri . '/favicon-16x16.png' . $ver_query ); ?>">
+	<link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( $icons_uri . '/apple-touch-icon.png' . $ver_query ); ?>">
+	<link rel="manifest" href="<?php echo esc_url( $icons_uri . '/site.webmanifest' . $ver_query ); ?>">
+	<?php
+}
+add_action( 'wp_head', 'blcmesa_render_favicon_tags', 2 );
+add_action( 'admin_head', 'blcmesa_render_favicon_tags', 2 );
+add_action( 'login_head', 'blcmesa_render_favicon_tags', 2 );
+
+/**
+ * Serves the theme's favicon.ico for direct /favicon.ico requests instead of
+ * falling back to the default WordPress logo.
+ */
+function blcmesa_handle_favicon_request() {
+	$favicon_url = get_template_directory_uri() . '/assets/icons/favicon.ico';
+	wp_safe_redirect( $favicon_url, 302 );
+	exit;
+}
+add_action( 'do_faviconico', 'blcmesa_handle_favicon_request', 1 );
+
+/**
+ * Emits browser UI theme-color meta tags (light & dark).
  */
 function blcmesa_render_browser_meta() {
-	$theme_uri = get_template_directory_uri();
 	?>
 	<meta name="theme-color" content="#151D28" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#0C1017" media="(prefers-color-scheme: dark)">
-	<?php if ( ! has_site_icon() ) : ?>
-	<link rel="icon" href="<?php echo esc_url( $theme_uri . '/assets/images/bethlehem-star.png' ); ?>" type="image/png">
-	<link rel="apple-touch-icon" href="<?php echo esc_url( $theme_uri . '/assets/images/bethlehem-star.png' ); ?>">
-	<?php endif; ?>
 	<?php
 }
 add_action( 'wp_head', 'blcmesa_render_browser_meta', 2 );
