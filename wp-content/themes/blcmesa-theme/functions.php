@@ -19,6 +19,9 @@ function blcmesa_setup() {
     // Enable support for Post Thumbnails on posts and pages.
     add_theme_support( 'post-thumbnails' );
 
+    // Allow manual page excerpts to serve as custom per-page meta descriptions.
+    add_post_type_support( 'page', 'excerpt' );
+
     // Enable support for full site editing and block template parts.
     add_theme_support( 'block-template-parts' );
 
@@ -103,6 +106,11 @@ require_once get_template_directory() . '/inc/redirects.php';
  * Contact Form Submission Handler
  */
 require_once get_template_directory() . '/inc/contact-handler.php';
+
+/**
+ * SEO Meta Descriptions, Social Sharing Tags, and Church Structured Data
+ */
+require_once get_template_directory() . '/inc/seo-meta.php';
 
 /**
  * Enqueue scripts and styles.
