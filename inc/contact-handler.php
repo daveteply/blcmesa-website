@@ -45,15 +45,15 @@ function blcmesa_get_contact_recipient_map() {
     return array(
         'office'      => array(
             'title' => 'Church Office & General Inquiries',
-            'email' => 'office@blcmesa.org',
+            'email' => 'info@blcmesa.org',
         ),
         'pastor'      => array(
             'title' => 'Pastor & Pastoral Care',
-            'email' => 'pastor@blcmesa.org',
+            'email' => 'pastorbrian@blcmesa.org',
         ),
         'noahsark'    => array(
             'title' => "Noah's Ark Preschool",
-            'email' => 'noahsark@blc.phxcoxmail.com',
+            'email' => 'noahsarkoffice@blc.phxcoxmail.com',
         ),
         'music'       => array(
             'title' => 'Music Ministry',
@@ -63,17 +63,21 @@ function blcmesa_get_contact_recipient_map() {
             'title' => 'Worship Volunteer Opportunities',
             'email' => 'info@blcmesa.org',
         ),
+        'care'        => array(
+            'title' => 'Fellowship & Care / Stephen Ministry',
+            'email' => 'info@blcmesa.org',
+        ),
         'socialmedia' => array(
             'title' => 'Social Media',
             'email' => 'socialmedia@blcmesa.org',
         ),
         'youth'       => array(
             'title' => 'Children & Youth Ministries',
-            'email' => 'youth@blcmesa.org',
+            'email' => 'info@blcmesa.org',
         ),
         'outreach'    => array(
             'title' => 'Community Outreach',
-            'email' => 'outreach@blcmesa.org',
+            'email' => 'info@blcmesa.org',
         ),
     );
 }
@@ -185,7 +189,7 @@ function blcmesa_handle_contact_submission() {
 
     $headers = array(
         'Content-Type: text/html; charset=UTF-8',
-        "From: Bethlehem Lutheran Church <office@blcmesa.org>",
+        "From: Bethlehem Lutheran Church <info@blcmesa.org>",
         "Reply-To: {$name} <{$email}>",
     );
 
