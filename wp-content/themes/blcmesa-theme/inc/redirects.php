@@ -40,6 +40,11 @@ function blcmesa_get_redirect_map()
         'news-info'                     => '/about/',
         'newsletters'                   => '/events/',
         'contact-bethlehem-lutheran-church' => '/contact/',
+
+        // Legacy Ministries & About URLs
+        'lutheran-church-programs'        => '/ministries/',
+        'lutheran-preschool-kindergarten' => '/ministries/#noahs-ark',
+        'lutheran-church-aboutus'         => '/about/',
     );
 }
 
